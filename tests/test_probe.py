@@ -34,6 +34,13 @@ class EndpointFileTest(unittest.TestCase):
             ['https://rpc.invalid', 'https://rpc2.invalid'],
         )
 
+    def test_empty_file_returns_no_endpoints(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'empty.txt'
+            path.write_text('# no providers\n\n', encoding='utf-8')
+            endpoints = read_endpoints(path)
+        self.assertEqual(endpoints, [])
+
 
 class ProbeEndpointTest(unittest.TestCase):
     def test_successful_samples_include_latency_and_block(self):

@@ -34,4 +34,4 @@ python -m unittest discover -s tests
 ```
 
 ## Limitations
-Latency includes local DNS and TLS setup. The probe is a comparison tool, not a production monitor.
+Latency includes local DNS and TLS setup. The probe is a comparison tool, not a production monitor. Failed samples are not retried, so provider failover is visible as errors rather than smoothed latency.
